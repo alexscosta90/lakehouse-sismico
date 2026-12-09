@@ -30,8 +30,8 @@ def _plot(
 ) -> None:
     apply_plotly_style(figure)
     figure.update_layout(barmode="group", margin={"l": 12, "r": 18, "t": 34, "b": 18})
-    figure.update_xaxes(title_text=x_title, automargin=True)
-    figure.update_yaxes(title_text=y_title, automargin=True)
+    figure.update_xaxes(title_text=x_title, title_standoff=8, automargin=True)
+    figure.update_yaxes(title_text=y_title, title_standoff=8, automargin=True)
     if y_title == "Registros":
         figure.update_yaxes(tickformat=",d")
     render_analytical_chart(
@@ -125,7 +125,7 @@ def render_magnitude(analysis: Analysis, key: str) -> None:
         tickmode="array",
         tickvals=centers,
         ticktext=[_interval(start, 0.5, 1) for start in starts],
-        tickangle=-48,
+        tickangle=-55,
         tickfont_size=10,
         ticklabeloverflow="allow",
         showgrid=False,

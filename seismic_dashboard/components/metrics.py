@@ -45,7 +45,7 @@ def render_metrics(summary: Summary, *, earthquakes_only: bool) -> None:
         ),
     )
 
-    with st.grid(4, min_column_width=150, gap=12):
+    with st.grid(4, min_column_width=138, gap=12):
         for key, label, value, icon_path, help_text in indicators:
             with st.container(
                 key=f"seismic-kpi-{key}", gap="xxsmall", height="stretch"

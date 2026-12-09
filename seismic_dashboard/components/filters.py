@@ -103,7 +103,7 @@ def _magnitude(profile: Profile, preset: str) -> tuple[float, float] | None:
 
 def render_filters(manifest: SnapshotManifest, profile: Profile) -> Filters:
     with st.container(key="seismic-filter-panel", gap="xsmall"):
-        controls = st.grid(5, min_column_width=145, gap=10, vertical_alignment="bottom")
+        controls = st.grid(5, min_column_width=130, gap=10, vertical_alignment="bottom")
         with controls.cell():
             mode = st.selectbox(
                 "Período",
@@ -123,6 +123,7 @@ def render_filters(manifest: SnapshotManifest, profile: Profile) -> Filters:
                     for catalog in CATALOGS.values()
                 ),
                 key=f"{PREFIX}catalogs",
+                wrap=True,
             )
         with controls.cell():
             preset = st.selectbox(
@@ -134,7 +135,7 @@ def render_filters(manifest: SnapshotManifest, profile: Profile) -> Filters:
         with controls.cell():
             st.button("Limpar filtros", on_click=clear_filters, width="stretch")
         with controls.cell():
-            advanced = st.popover("Filtros avançados", width="stretch")
+            advanced = st.popover("Filtros avançados", width="stretch", wrap=True)
 
         periods = _periods(manifest, mode)
         magnitude = _magnitude(profile, preset)
