@@ -28,5 +28,13 @@ htmlcov/
 Thumbs.db
 
 # Local data snapshots
-data/snapshots/
+data/snapshots/*
+!data/snapshots/snapshot_2025/
+data/snapshots/snapshot_2025/*
+!data/snapshots/snapshot_2025/eventos.parquet
+!data/snapshots/snapshot_2025/manifest.json
+!data/snapshots/snapshot_2025/terremotos_por_mes.parquet
+!data/snapshots/snapshot_2025/terremotos_por_magnitude.parquet
+!data/snapshots/snapshot_2025/terremotos_por_regiao.parquet
+
 .pytest_cache_local_*/

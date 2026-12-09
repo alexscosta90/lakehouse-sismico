@@ -1,0 +1,238 @@
+{
+    "projeto": "Seismic Lakehouse Analytics",
+    "snapshot_id": "snapshot_2025",
+    "manifesto_criado_em_utc": "2026-12-07T23:09:51.321348+00:00",
+    "periodo_inicio": "2025-01-01",
+    "periodo_fim": "2025-12-31",
+    "magnitude_minima_extracao": 2.5,
+    "fontes": [
+        "USGS",
+        "EMSC"
+    ],
+    "atualizacao": "snapshot_historico",
+    "grao_silver": [
+        "fonte",
+        "id"
+    ],
+    "escopo_analitico": "tipo = 'earthquake'",
+    "arquivos": [
+        {
+            "nome": "eventos.parquet",
+            "total_linhas": 108838,
+            "schema": {
+                "type": "struct",
+                "fields": [
+                    {
+                        "name": "fonte",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Catálogo de origem: usgs ou emsc"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Chave do evento no catálogo da fonte"
+                        }
+                    },
+                    {
+                        "name": "evento_em",
+                        "type": "timestamp",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Quando o chão tremeu, em UTC"
+                        }
+                    },
+                    {
+                        "name": "magnitude",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "tipo_magnitude",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Escala usada, em minúsculas: mb, ml, md, mww..."
+                        }
+                    },
+                    {
+                        "name": "lugar",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Texto livre. USGS: place. EMSC: flynn_region, região Flinn-Engdahl em maiúsculas"
+                        }
+                    },
+                    {
+                        "name": "longitude",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "latitude",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "profundidade_km",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Positiva para baixo. Pode ser negativa: evento acima do nível do mar"
+                        }
+                    },
+                    {
+                        "name": "tipo",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "earthquake, mining explosion... Códigos do EMSC sem equivalente ficam como emsc:<código>"
+                        }
+                    },
+                    {
+                        "name": "url",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {}
+                    }
+                ]
+            }
+        },
+        {
+            "nome": "terremotos_por_mes.parquet",
+            "total_linhas": 24,
+            "schema": {
+                "type": "struct",
+                "fields": [
+                    {
+                        "name": "mes",
+                        "type": "date",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "fonte",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Catálogo de origem: usgs ou emsc"
+                        }
+                    },
+                    {
+                        "name": "terremotos",
+                        "type": "long",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "magnitude_media",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "magnitude_max",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "m5_ou_mais",
+                        "type": "long",
+                        "nullable": true,
+                        "metadata": {}
+                    }
+                ]
+            }
+        },
+        {
+            "nome": "terremotos_por_magnitude.parquet",
+            "total_linhas": 14,
+            "schema": {
+                "type": "struct",
+                "fields": [
+                    {
+                        "name": "fonte",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Catálogo de origem: usgs ou emsc"
+                        }
+                    },
+                    {
+                        "name": "grau_magnitude",
+                        "type": "long",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "total_terremotos",
+                        "type": "long",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "percentual",
+                        "type": "decimal(27,2)",
+                        "nullable": true,
+                        "metadata": {}
+                    }
+                ]
+            }
+        },
+        {
+            "nome": "terremotos_por_regiao.parquet",
+            "total_linhas": 789,
+            "schema": {
+                "type": "struct",
+                "fields": [
+                    {
+                        "name": "fonte",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {
+                            "comment": "Catálogo de origem: usgs ou emsc"
+                        }
+                    },
+                    {
+                        "name": "regiao",
+                        "type": "string",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "terremotos",
+                        "type": "long",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "m5_ou_mais",
+                        "type": "long",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "magnitude_max",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {}
+                    },
+                    {
+                        "name": "profundidade_media_km",
+                        "type": "double",
+                        "nullable": true,
+                        "metadata": {}
+                    }
+                ]
+            }
+        }
+    ]
+}
