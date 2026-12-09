@@ -328,6 +328,26 @@
   border-top: 1px solid var(--seismic-border);
 }
 
+.st-key-seismic-profile-pair,
+.st-key-seismic-catalog-pair {
+  display: grid;
+  min-width: 0;
+}
+
+.st-key-seismic-profile-pair {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.st-key-seismic-catalog-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2rem;
+}
+
+.st-key-seismic-dashboard .stPlotlyChart :is(.svg-container, .draglayer, .drag) {
+  touch-action: pan-y pinch-zoom;
+}
+
 :is(.st-key-profile-magnitude-chart, .st-key-catalogs-magnitude-chart) {
   container-type: inline-size;
 }
@@ -343,8 +363,26 @@
   .st-key-seismic-catalogs .seismic-source { padding-inline: .8rem; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1024px) {
+  .stMainBlockContainer:has(.st-key-seismic-dashboard) {
+    padding-inline: clamp(8px, 2.5vw, 24px);
+  }
+
   .st-key-seismic-dashboard { max-width: 100%; }
+}
+
+@media (max-width: 900px) {
+  .st-key-seismic-profile-pair,
+  .st-key-seismic-catalog-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .stMainBlockContainer:has(.st-key-seismic-dashboard) {
+    padding-inline: clamp(8px, 2.5vw, 12px);
+  }
 
   .seismic-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -355,4 +393,47 @@
   .seismic-hero .seismic-hero__description { font-size: .96rem; line-height: 1.38; }
   .seismic-hero__art img { width: min(100%, 7.35rem); margin-inline: 0 auto; }
   .st-key-seismic-catalogs .seismic-source { min-height: auto; padding: .95rem; }
+
+  .st-key-seismic-dashboard :is(h2, h3) { overflow-wrap: anywhere; }
+
+  .st-key-seismic-dashboard [class*="st-key-seismic-kpi-"] {
+    padding-inline: .65rem;
+  }
+
+  .st-key-seismic-dashboard [class*="st-key-seismic-kpi-"] .stMetricValue {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+  }
+
+  .st-key-seismic-filter-panel { padding-inline: .6rem; }
+
+  .st-key-seismic-filter-panel :is(button, [role="combobox"]) {
+    min-height: 44px;
+  }
+
+  :is(
+    .st-key-panorama-world,
+    .st-key-seismic-timeline-card,
+    .st-key-seismic-profile-histogram,
+    .st-key-seismic-profile-education,
+    .st-key-seismic-profile-depth,
+    .st-key-seismic-profile-relationship,
+    .st-key-seismic-catalog-participation,
+    .st-key-seismic-catalog-histogram
+  ) {
+    padding-inline: .55rem;
+  }
+
+  div:has(> .st-key-panorama-map-viewport) {
+    --seismic-map-height: clamp(320px, 50svh, 460px);
+  }
+
+  div:has(> .st-key-radar-map-viewport) {
+    --seismic-map-height: clamp(360px, 58svh, 550px);
+  }
+
+  div:has(> :is(.st-key-panorama-map-viewport, .st-key-radar-map-viewport)) {
+    flex-basis: auto;
+    height: var(--seismic-map-height);
+    min-height: 0;
+  }
 }

@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import date
 from html import escape
 from math import isfinite
+from textwrap import wrap
 from time import monotonic
 
 import plotly.graph_objects as go
@@ -226,10 +227,13 @@ def _regional_ranking(analysis: Analysis, all_periods: Analysis) -> Analysis:
 
     catalog = CATALOGS[source]
     labels, records, magnitudes, depths = zip(*rows)
+    names = [escape(label) for label in labels]
+    label_lines = [wrap(label, width=18) for label in labels]
+    row_height = max(27, 6 + 13 * max(map(len, label_lines)))
     by_magnitude = order == "magnitude"
     figure = go.Figure(
         go.Bar(
-            y=[escape(label) for label in labels],
+            y=names,
             x=magnitudes if by_magnitude else records,
             orientation="h",
             marker_color=catalog.color,
@@ -252,14 +256,21 @@ def _regional_ranking(analysis: Analysis, all_periods: Analysis) -> Analysis:
     figure.update_layout(
         margin={"l": 8, "r": 18, "t": 12, "b": 30}, showlegend=False, barcornerradius=5
     )
-    figure.update_yaxes(autorange="reversed", automargin=True, showgrid=False)
+    figure.update_yaxes(
+        autorange="reversed",
+        automargin=True,
+        showgrid=False,
+        tickmode="array",
+        tickvals=names,
+        ticktext=["<br>".join(escape(line) for line in lines) for lines in label_lines],
+    )
     figure.update_xaxes(
         title_text="Maior magnitude" if by_magnitude else "Registros",
         tickformat=".1f" if by_magnitude else ",d",
     )
     render_analytical_chart(
         figure,
-        height=max(240, 58 + len(rows) * 27),
+        height=max(240, 58 + len(rows) * row_height),
         key="radar-regional-ranking",
         alt=f"Ranking de rótulos regionais em {catalog.acronym}, ordenado por {orders[order].lower()}.",
     )

@@ -37,12 +37,14 @@ def render_analytical_chart(
         clickmode="none",
         legend_itemclick=False,
         legend_itemdoubleclick=False,
+        hoverlabel_namelength=-1,
     )
     figure.update_xaxes(fixedrange=True)
     figure.update_yaxes(fixedrange=True)
     st.plotly_chart(
         figure,
         key=key,
+        width="stretch",
         height=height,
         theme=None,
         config={"displayModeBar": False, "scrollZoom": False, "doubleClick": False},

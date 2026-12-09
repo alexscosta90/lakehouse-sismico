@@ -21,7 +21,7 @@ with st.container(key="panorama-world", border=True, gap="xsmall"):
     render_map(analysis, interactive=True, key_prefix="panorama-map", height=460)
 st.header("Números do recorte", anchor=False)
 render_metrics(analysis.summary(), earthquakes_only=earthquakes_only)
-with st.container(border=True):
+with st.container(key="seismic-timeline-card", border=True):
     st.header("Como os registros evoluíram", anchor=False)
     render_timeline(analysis)
 st.header("O que os dados revelam", anchor=False)

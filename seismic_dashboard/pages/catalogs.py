@@ -42,16 +42,20 @@ else:
             key="catalogs-comparison-mode",
         )
         percent = mode == "Percentual"
-        participation, magnitude = st.columns([1, 1.2], gap="medium")
-        with participation, st.container(border=True, height="stretch"):
-            st.subheader("Participação no recorte", anchor=False)
-            st.caption(
-                "Cada segmento representa uma parte do total de registros encontrados."
-            )
-            render_catalog_chart(sources, percent=percent)
-        with magnitude, st.container(border=True, height="stretch"):
-            st.subheader("Distribuição por magnitude", anchor=False)
-            render_magnitude(analysis, "catalogs-magnitude")
+        with st.container(key="seismic-catalog-pair"):
+            with st.container(
+                key="seismic-catalog-participation", border=True, height="stretch"
+            ):
+                st.subheader("Participação no recorte", anchor=False)
+                st.caption(
+                    "Cada segmento representa uma parte do total de registros encontrados."
+                )
+                render_catalog_chart(sources, percent=percent)
+            with st.container(
+                key="seismic-catalog-histogram", border=True, height="stretch"
+            ):
+                st.subheader("Distribuição por magnitude", anchor=False)
+                render_magnitude(analysis, "catalogs-magnitude")
     else:
         st.info(
             "Nenhum registro corresponde aos filtros atuais. Ajuste o recorte para ver a comparação."
