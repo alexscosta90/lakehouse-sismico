@@ -232,7 +232,7 @@ def render_map(
             latitude=_lat(latitude),
             longitude=longitude,
             zoom=zoom,
-            min_zoom=0,
+            min_zoom=-1.15,
             max_zoom=12,
         ),
         views=[
@@ -250,13 +250,18 @@ def render_map(
     key = selection_key(
         analysis.snapshot_key, analysis.filters, mode, color_mode, focus
     )
-    state = st.pydeck_chart(
-        deck,
-        key=f"{key_prefix}-{key}",
+    with st.container(
+        key=f"{key_prefix}-viewport",
         height=height or (500 if interactive else 375),
-        on_select="rerun" if mode == "points" else "ignore",
-        alt="Distribuição mundial dos registros sísmicos no recorte selecionado.",
-    )
+        border=False,
+    ):
+        state = st.pydeck_chart(
+            deck,
+            key=f"{key_prefix}-{key}",
+            height="stretch",
+            on_select="rerun" if mode == "points" else "ignore",
+            alt="Distribuição mundial dos registros sísmicos no recorte selecionado.",
+        )
     _legend(legend)
     st.caption(
         f"{format_number(summary.records)} registros no recorte · {format_number(summary.mappable)} localizados no mapa"

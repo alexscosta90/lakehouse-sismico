@@ -27,7 +27,7 @@ PAGES = (
 
 
 def main() -> None:
-    st.set_page_config(layout="wide")
+    st.set_page_config(page_title="Seismic Lakehouse Analytics", layout="wide")
     st.html(ASSETS / "styles.css")
     pages = [
         st.Page(
