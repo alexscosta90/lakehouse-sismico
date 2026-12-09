@@ -1,0 +1,27 @@
+[project]
+name = "seismic-lakehouse-analytics"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=1.4,<2",
+    "pandas",
+    "plotly",
+    "pydeck",
+    "streamlit>=1.57,<2",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+markers = ["integration: requer os arquivos Parquet reais do snapshot local"]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["00_teste_api.ipynb", "03_silver.py", "04_gold.py", "bronze_ingestao.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

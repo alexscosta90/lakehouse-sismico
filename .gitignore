@@ -26,3 +26,7 @@ htmlcov/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Local data snapshots
+data/snapshots/
+.pytest_cache_local_*/

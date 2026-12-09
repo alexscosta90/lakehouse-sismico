@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="seismic-motion" viewBox="0 0 520 276" fill="none">
+  <style>
+    .seismic-motion .seismogram { animation: drift 10s ease-in-out infinite; }
+    .seismic-motion .wave { animation: propagate 6s ease-out infinite; }
+    .seismic-motion .wave--second { animation-delay: -3s; }
+    @keyframes drift {
+      0%, 100% { transform: translateX(0); }
+      30% { transform: translateX(8px); }
+      72% { transform: translateX(-4px); }
+    }
+    @keyframes propagate {
+      0% { transform: scale(.55); opacity: 0; }
+      22% { opacity: .5; }
+      100% { transform: scale(2.65); opacity: 0; }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#0284c7" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(172 0 0 124 357 112)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trace" x1="19" y1="0" x2="503" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06b6d4" stop-opacity=".23"/>
+      <stop offset=".25" stop-color="#0284c7"/>
+      <stop offset=".55" stop-color="#0284c7"/>
+      <stop offset=".75" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity=".22"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="12" y="12" width="496" height="252" rx="23"/></clipPath>
+    <path id="signal" d="M16 186H77l9-7 9 15 10-9h19l9 4 10-5 7 2h23l8-8 7 14 8-19 8 26 8-41 9 63 10-108 12 127 11-158 12 114 10-63 8 36 8-17 8 10 7-5h16l9-12 10 25 10-16 9 4h12l8-8 7 14 8-10 7 4h83"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="12" y="12" width="496" height="252" fill="#f5fbff"/>
+    <rect x="12" y="12" width="496" height="252" fill="url(#grid)"/>
+    <rect x="12" y="12" width="496" height="252" fill="url(#halo)"/>
+    <g stroke="#479dc7" stroke-opacity=".24" stroke-width="1.3" stroke-linecap="round">
+      <path d="M10 84l38 5 42-28 24 12 38-6 27 13 26-2 32-27 21 2 30-22 45-8 34 9 31-16 43 20 64 9"/>
+      <path d="M13 97l38 7 41-28 20 13 35-6 29 13 30-1 40-30 19 2 31-23 33-8 37 10 32-16 42 19 68 10"/>
+      <path d="M186 265l32-19 47 6 24-14 41-5 17-12 44 6 32-30 38 3 22-18 25-2"/>
+      <path d="M206 269l20-12 42 7 26-15 40-3 18-14 43 6 32-30 40 3 23-18 18-1"/>
+      <path d="M37 32l31 13 23-9 34 9 22-6 21 10 29-7 20-22M7 144l46 5 27-17 29 8 27-7 36 5"/>
+    </g>
+    <g stroke="#0284c7" stroke-width="1" transform="translate(357 112)">
+      <path d="M0-96V96M-96 0H96" stroke-opacity=".41" stroke-dasharray="4 5"/>
+      <circle r="87" stroke-opacity=".20"/>
+      <circle r="69" stroke-opacity=".39"/>
+      <circle r="49" stroke-opacity=".57"/>
+      <circle r="31" stroke-opacity=".77"/>
+      <circle class="wave" r="31" opacity="0"/>
+      <circle class="wave wave--second" r="31" opacity="0"/>
+      <circle r="14" fill="#d8f3fe"/>
+      <circle r="5" fill="#0284c7" stroke="white" stroke-width="2"/>
+    </g>
+    <g stroke-width="1.5" fill="white">
+      <circle cx="112" cy="88" r="4" stroke="#0d9488"/>
+      <circle cx="423" cy="198" r="4" stroke="#f97316"/>
+      <circle cx="395" cy="55" r="4" stroke="#f97316"/>
+    </g>
+    <g class="seismogram">
+      <use href="#signal" stroke="#fff" stroke-width="5.2" stroke-opacity=".92" stroke-linejoin="round"/>
+      <use href="#signal" stroke="url(#trace)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="251" cy="82" r="3.5" fill="#f97316" stroke="white" stroke-width="1.5"/>
+    </g>
+  </g>
+  <rect x="12.5" y="12.5" width="495" height="251" rx="22.5" stroke="#a5d4e9"/>
+</svg>

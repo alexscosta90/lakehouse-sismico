@@ -1,0 +1,18 @@
+.profile-depth-legend {
+  display: grid;
+  gap: .82rem;
+  margin: 0;
+}
+
+.profile-depth-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: .42rem .75rem;
+  align-items: start;
+  color: #173450;
+}
+
+.profile-depth-row dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.profile-depth-row small { display: block; color: #51647B; line-height: 1.3; }
+.profile-depth-track { grid-column: 1 / -1; height: .38rem; background: #E7EFF6; border-radius: 1rem; overflow: hidden; }
+.profile-depth-track i { display: block; height: 100%; background: var(--profile-band); border-radius: 1rem; }

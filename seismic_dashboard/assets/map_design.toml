@@ -1,0 +1,21 @@
+# Referência visual para o futuro mapa PyDeck.
+[basemap]
+provider = "local"
+style = "light"
+asset = "natural_earth_land.geojson"
+attribution = ["Made with Natural Earth"]
+source = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_land.geojson"
+license = "https://www.naturalearthdata.com/about/terms-of-use/"
+
+[epicenters]
+layer = "ScatterplotLayer"
+color_by = "fonte" # Reutilizar CATALOGS de components/identity.py.
+size_by = "magnitude"
+radius_min_pixels = 2
+radius_max_pixels = 10
+stroke_color = [255, 255, 255, 188]
+
+[legend]
+source_label = "Catálogo"
+magnitude_label = "Magnitude reportada"
+aggregation_label = "Registros por célula"
