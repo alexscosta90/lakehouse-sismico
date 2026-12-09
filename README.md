@@ -2,6 +2,26 @@
 
 Pipeline medalhão de terremotos no Databricks, configurado como um **Databricks Asset Bundle** (hoje chamado Declarative Automation Bundle).
 
+## Fontes de dados e licenciamento
+
+O Seismic Lakehouse Analytics usa dados históricos de janeiro a dezembro de 2025 (UTC), processados, padronizados e agregados em uma arquitetura Lakehouse com camadas Bronze, Silver e Gold. O dashboard apresenta os resultados para fins educacionais e analíticos.
+
+Os catálogos podem registrar o mesmo terremoto físico. O projeto mantém os registros separados por instituição, sem deduplicação entre catálogos.
+
+### EMSC — European-Mediterranean Seismological Centre
+
+- Fonte · [EMSC-CSEM SeismicPortal](https://www.seismicportal.eu/)
+- API · [Serviço de eventos FDSN WS-EVENT](https://www.seismicportal.eu/fdsn-wsevent.html)
+- Licença dos dados disponibilizados pela API · [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+- [Termos de utilização do SeismicPortal](https://www.seismicportal.eu/terms.html)
+
+### USGS — United States Geological Survey
+
+- Fonte · [USGS Earthquake Hazards Program](https://earthquake.usgs.gov/)
+- [Política de direitos autorais e créditos do USGS](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
+
+Os dados produzidos pelo USGS estão em domínio público nos Estados Unidos. Conteúdos de terceiros podem estar sujeitos aos direitos e às condições definidos por seus titulares.
+
 ## O que o bundle implanta
 
 O recurso `lakehouse_sismico_pipeline` executa os notebooks em sequência: `bronze_ingestao.py` → `03_silver.py` → `04_gold.py`. Bronze e Silver recebem os parâmetros do job; Gold lê as tabelas produzidas. O job usa um cluster existente, para não presumir o provedor de nuvem ou o tamanho de compute da workspace.

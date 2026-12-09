@@ -64,3 +64,9 @@ def render_about(report: SnapshotReport) -> None:
             st.markdown(
                 f"**Projeto** · Alex Santos da Costa · [Repositório no GitHub]({PROJECT_URL})"
             )
+        st.caption(
+            "Fontes de dados: [EMSC-CSEM SeismicPortal](https://www.seismicportal.eu/) "
+            "([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) e "
+            "[U.S. Geological Survey (USGS)](https://earthquake.usgs.gov/). "
+            "Dados históricos processados para fins educacionais e analíticos."
+        )
