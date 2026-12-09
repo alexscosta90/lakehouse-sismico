@@ -1,0 +1,358 @@
+.st-key-seismic-dashboard {
+  --seismic-ink: #173450;
+  --seismic-quiet: #435972;
+  --seismic-border: #DCE6EF;
+  --seismic-blue: #075985;
+  --seismic-shadow: 0 3px 12px rgb(23 52 80 / 4%);
+  --seismic-radius: 1rem;
+  width: 100%;
+  max-width: min(90vw, 1680px);
+  margin-inline: auto;
+}
+
+.st-key-seismic-dashboard :where(h1, h2, h3) {
+  color: var(--seismic-ink);
+}
+
+.seismic-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 32vw, 27.5rem);
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  padding: .9rem clamp(1rem, 2.3vw, 1.8rem);
+  border: 1px solid var(--seismic-border);
+  border-radius: 1.5rem;
+  background: linear-gradient(108deg, #fff 25%, #F8FCFF 69%, #ECF8FF 100%);
+  box-shadow: var(--seismic-shadow);
+}
+
+.seismic-hero .seismic-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0 0 .38rem;
+  color: var(--seismic-blue);
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .125em;
+  text-transform: uppercase;
+}
+
+.seismic-hero__eyebrow::before {
+  width: 1.2rem;
+  height: 2px;
+  background: #0284C7;
+  content: "";
+}
+
+.seismic-hero h1 {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1.9rem, 3.2vw, 3.15rem);
+  line-height: 1.04;
+  letter-spacing: -.052em;
+  font-weight: 750;
+}
+
+.seismic-hero h1 span {
+  color: var(--seismic-blue);
+}
+
+.seismic-hero .seismic-hero__description {
+  max-width: 55rem;
+  margin: .5rem 0 .62rem;
+  color: var(--seismic-quiet);
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.48;
+}
+
+.seismic-hero .seismic-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .42rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seismic-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .32rem;
+  max-width: 100%;
+  padding: .26rem .62rem;
+  border: 1px solid var(--seismic-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--seismic-ink);
+  font-size: .8rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.seismic-badge--historical {
+  border-color: #C7E6E0;
+  background: #E9F8F4;
+  color: #14665A;
+}
+
+.seismic-hero__art {
+  min-width: 0;
+  margin: 0;
+  align-self: center;
+}
+
+.seismic-hero__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.seismic-hero__art .seismic-hero__still { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .seismic-hero__art .seismic-hero__animated { display: none; }
+  .seismic-hero__art .seismic-hero__still { display: block; }
+}
+
+.st-key-seismic-dashboard [class*="st-key-seismic-status-"] {
+  overflow: hidden;
+  border-inline-start: 3px solid var(--status-accent);
+  border-radius: .55rem;
+}
+
+.st-key-seismic-status-success { --status-accent: #0D9488; }
+.st-key-seismic-status-attention { --status-accent: #B86B25; }
+.st-key-seismic-status-error { --status-accent: #D83857; }
+
+.st-key-seismic-dashboard [class*="st-key-seismic-kpi-"] {
+  box-sizing: border-box;
+  min-height: 6.8rem;
+  padding: .88rem clamp(.65rem, 1.35vw, 1.15rem);
+  border: 1px solid var(--seismic-border);
+  border-top: 2px solid var(--kpi-accent, #B8CCDE);
+  border-radius: var(--seismic-radius);
+  background: linear-gradient(135deg, #fff 52%, var(--kpi-tint, #F8FAFC));
+  box-shadow: var(--seismic-shadow);
+}
+
+.seismic-kpi__icon {
+  display: block;
+  width: 1.12rem;
+  height: 1.12rem;
+}
+
+.seismic-kpi__title {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .25rem;
+}
+
+.st-key-seismic-dashboard .seismic-kpi__label {
+  margin: 0;
+  color: var(--seismic-quiet);
+  font-size: .86rem;
+  line-height: 1.24;
+}
+
+.seismic-kpi__help {
+  flex: 0 0 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  padding: 0;
+  border: 1px solid #a9bfd2;
+  border-radius: 50%;
+  color: var(--seismic-blue);
+  background: #fff;
+  font: 700 .75rem/1 sans-serif;
+  cursor: help;
+}
+
+.seismic-kpi__tip {
+  position: absolute;
+  z-index: 2;
+  inset: calc(100% + .3rem) 0 auto;
+  visibility: hidden;
+  padding: .5rem .65rem;
+  border: 1px solid var(--seismic-border);
+  border-radius: .5rem;
+  color: var(--seismic-ink);
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(23 52 80 / 15%);
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.seismic-kpi__help:is(:hover, :focus) + .seismic-kpi__tip { visibility: visible; }
+.seismic-kpi__help:focus-visible { outline: 2px solid var(--seismic-blue); outline-offset: 2px; }
+
+.st-key-seismic-filter-panel {
+  box-sizing: border-box;
+  padding: .65rem .85rem;
+  border: 1px solid var(--seismic-border);
+  border-radius: var(--seismic-radius);
+  background: #fff;
+}
+
+.st-key-seismic-dashboard .seismic-active-filters {
+  margin: 0;
+  color: var(--seismic-quiet);
+  font-family: inherit;
+  font-size: .86rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.st-key-panorama-world {
+  background: #fff;
+}
+
+.st-key-panorama-world h2 {
+  margin: 0;
+  padding-block: .25rem;
+  font-size: clamp(1.5rem, 2.25vw, 2rem);
+}
+
+.seismic-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .95rem;
+  color: var(--seismic-quiet);
+  font-size: .82rem;
+}
+
+.seismic-map-legend__item { display: inline-flex; gap: .36rem; align-items: center; }
+.seismic-map-legend__item i { background: var(--swatch); width: .7rem; height: .7rem; border-radius: 50%; }
+
+.st-key-seismic-kpi-earthquakes { --kpi-accent: #0284C7; --kpi-tint: #ECF8FF; }
+.st-key-seismic-kpi-magnitude { --kpi-accent: #F97316; --kpi-tint: #FFF5ED; }
+.st-key-seismic-kpi-m5 { --kpi-accent: #F43F5E; --kpi-tint: #FFF3F5; }
+.st-key-seismic-kpi-depth { --kpi-accent: #0D9488; --kpi-tint: #EFFAF6; }
+
+.st-key-seismic-catalogs .seismic-source {
+  box-sizing: border-box;
+  min-height: 16.5rem;
+  padding: 1rem 1.12rem;
+  border: 1px solid var(--seismic-border);
+  border-radius: var(--seismic-radius);
+  background: #FFFFFF;
+  box-shadow: var(--seismic-shadow);
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--source-color);
+}
+
+.seismic-source__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+
+.seismic-source__badge {
+  padding: .17rem .56rem;
+  border: 1px solid color-mix(in srgb, var(--source-color) 25%, white);
+  border-radius: .4rem;
+  background: color-mix(in srgb, var(--source-color) 9%, white);
+  color: var(--source-ink);
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+}
+
+.seismic-source a.seismic-source__link {
+  color: var(--source-ink);
+  font-size: .83rem;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+.seismic-source a.seismic-source__link:focus-visible {
+  border-radius: .2rem;
+  outline: 2px solid var(--source-ink);
+  outline-offset: .22rem;
+}
+
+.seismic-source h3 {
+  margin: .78rem 0 .2rem;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1.24;
+  letter-spacing: -.012em;
+}
+
+.seismic-source .seismic-source__translation,
+.seismic-source .seismic-source__total {
+  margin: 0;
+  color: var(--seismic-quiet);
+  font-size: .87rem;
+}
+
+.seismic-source .seismic-source__translation { margin-bottom: .75rem; }
+
+.seismic-source__figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: .6rem;
+  margin: auto 0 .6rem;
+  padding-top: .75rem;
+  padding-inline-start: 0;
+  border-top: 1px solid var(--seismic-border);
+}
+
+.seismic-source__figures dt {
+  color: var(--seismic-quiet);
+  font-size: .83rem;
+  line-height: 1.2;
+}
+
+.seismic-source__figures dd {
+  margin: .18rem 0 0;
+  color: var(--seismic-ink);
+  font-size: clamp(1.4rem, 2.25vw, 1.95rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.seismic-source__figures div:last-child dd { color: var(--source-ink); }
+.st-key-seismic-notes {
+  padding-top: .85rem;
+  border-top: 1px solid var(--seismic-border);
+}
+
+:is(.st-key-profile-magnitude-chart, .st-key-catalogs-magnitude-chart) {
+  container-type: inline-size;
+}
+
+@container (max-width: 440px) {
+  :is(.st-key-profile-magnitude-chart, .st-key-catalogs-magnitude-chart) .bartext {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 830px) {
+  .seismic-hero { grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem); }
+  .st-key-seismic-catalogs .seismic-source { padding-inline: .8rem; }
+}
+
+@media (max-width: 640px) {
+  .st-key-seismic-dashboard { max-width: 100%; }
+
+  .seismic-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: .9rem;
+    gap: .32rem;
+    border-radius: 1.15rem;
+  }
+  .seismic-hero .seismic-hero__description { font-size: .96rem; line-height: 1.38; }
+  .seismic-hero__art img { width: min(100%, 7.35rem); margin-inline: 0 auto; }
+  .st-key-seismic-catalogs .seismic-source { min-height: auto; padding: .95rem; }
+}

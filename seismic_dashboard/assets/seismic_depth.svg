@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 328" fill="none">
+  <defs>
+    <clipPath id="scene"><rect width="720" height="328" rx="24"/></clipPath>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#517998" opacity=".16"/>
+    </pattern>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#F6FBFF"/><stop offset="1" stop-color="#DEEFFB"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#scene)">
+    <rect width="720" height="328" fill="url(#sky)"/>
+    <path d="M0 72Q46 66 89 60T171 51Q225 51 266 65T345 63Q396 54 423 51T499 63Q529 69 575 56T644 50Q684 53 720 63V143H0Z" fill="#D5ECFB"/>
+    <path d="M0 142H720V227H0Z" fill="#D8F1EB"/>
+    <path d="M0 227H720V328H0Z" fill="#FFE6D5"/>
+    <path d="M0 328V72Q46 66 89 60T171 51Q225 51 266 65T345 63Q396 54 423 51T499 63Q529 69 575 56T644 50Q684 53 720 63V328Z" fill="url(#dots)"/>
+    <path d="M0 72Q46 66 89 60T171 51Q225 51 266 65T345 63Q396 54 423 51T499 63Q529 69 575 56T644 50Q684 53 720 63" stroke="#6295B5" stroke-width="2"/>
+    <path d="M0 142H720M0 227H720" stroke="#517998" stroke-opacity=".55" stroke-dasharray="5 8"/>
+    <g stroke-width="1.6">
+      <g transform="translate(145 105)" stroke="#0284C7">
+        <circle r="8" fill="#0284C7" stroke="white" stroke-width="2"/><circle r="16" opacity=".78"/><circle r="23" opacity=".42"/>
+      </g>
+      <g transform="translate(336 185)" stroke="#0D9488">
+        <circle r="8" fill="#0D9488" stroke="white" stroke-width="2"/><circle r="16" opacity=".78"/><circle r="25" opacity=".42"/>
+      </g>
+      <g transform="translate(505 276)" stroke="#C24A0D">
+        <circle r="8" fill="#C24A0D" stroke="white" stroke-width="2"/><circle r="16" opacity=".78"/><circle r="25" opacity=".42"/>
+      </g>
+    </g>
+    <path d="M634 81v207m-8-8 8 8 8-8" stroke="#516B81" stroke-width="2"/>
+    <path d="M626 142h16m-16 85h16" stroke="#516B81" stroke-width="2"/>
+    <g fill="#173450" font-family="sans-serif" font-size="18" font-weight="600">
+      <text x="30" y="38">Superfície de referência</text>
+      <text x="649" y="148">70 km</text><text x="649" y="233">300 km</text>
+    </g>
+  </g>
+</svg>
