@@ -1,0 +1,56 @@
+
+resources:
+  jobs:
+    lakehouse_sismico_pipeline:
+      name: lakehouse-sismico-${bundle.target}
+      description: Pipeline medalhão de terremotos (Bronze, Silver e Gold).
+
+      parameters:
+        - name: ano
+          default: "2025"
+        - name: extrair
+          default: "nao"
+        - name: simular_revisao
+          default: "nao"
+
+      tasks:
+        - task_key: bronze_usgs
+          notebook_task:
+            notebook_path: ../bronze_ingestao.py
+            source: WORKSPACE
+            base_parameters:
+              fonte: usgs
+
+        - task_key: bronze_emsc
+          notebook_task:
+            notebook_path: ../bronze_ingestao.py
+            source: WORKSPACE
+            base_parameters:
+              fonte: emsc
+
+        - task_key: silver_usgs
+          depends_on:
+            - task_key: bronze_usgs
+          notebook_task:
+            notebook_path: ../03_silver.py
+            source: WORKSPACE
+            base_parameters:
+              fonte: usgs
+
+        - task_key: silver_emsc
+          depends_on:
+            - task_key: bronze_emsc
+            - task_key: silver_usgs
+          notebook_task:
+            notebook_path: ../03_silver.py
+            source: WORKSPACE
+            base_parameters:
+              fonte: emsc
+
+        - task_key: gold
+          depends_on:
+            - task_key: silver_usgs
+            - task_key: silver_emsc
+          notebook_task:
+            notebook_path: ../04_gold.py
+            source: WORKSPACE
